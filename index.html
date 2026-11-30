@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261109a">
+    <link rel="stylesheet" href="style.css?v=20261130a">
 </head>
 <body>
 
@@ -306,7 +306,9 @@
     <section class="content-section" id="citation">
         <h2 class="section-title sans-serif">Citation</h2>
         <p>If you find this work useful in your research, please consider citing:</p>
-<div class="citation-block">@inproceedings{
+<div class="citation-wrap">
+<button type="button" class="copy-btn sans-serif" id="copy-citation" aria-label="Copy BibTeX citation">Copy</button>
+<div class="citation-block" id="citation-text">@inproceedings{
 heim2026selfplay,
 title={Self-play is not enough: human imitation improves self-play autonomy in the wild},
 author={Marc Heim and Bassam Helou and Rohit Satishkumar and Momchil Tomov and Hansford C. Hendargo and Nicolas Rey and Gianmarco Bernasconi and Joseph Baker and Alexander Boule and Rafael DaSilva and Abed Ghanbari and Cedric Warny and Yi Huo and Phuc Xuan Nguyen and Neset Unver Akmandor and Sarjak Thakkar and Daphne Cornelisse and Eugene Vinitsky and Forbes Howington and Boaz Floor and Yiluan Guo and Samuel Findler and Sourabh Vora},
@@ -314,6 +316,7 @@ booktitle={10th Annual Conference on Robot Learning},
 year={2026},
 url={https://openreview.net/forum?id=s8ZiyIAn3z}
 }</div>
+</div>
     </section>
 
     <footer class="footer">
@@ -323,5 +326,35 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
 
 </div>
 
+<script>
+(function () {
+    var btn = document.getElementById('copy-citation');
+    var src = document.getElementById('citation-text');
+    if (!btn || !src) return;
+    function done(ok) {
+        btn.textContent = ok ? 'Copied!' : 'Copy failed';
+        btn.classList.toggle('copied', ok);
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    }
+    function fallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done(ok);
+    }
+    btn.addEventListener('click', function () {
+        var text = src.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(text); });
+        } else {
+            fallback(text);
+        }
+    });
+})();
+</script>
 </body>
 </html>

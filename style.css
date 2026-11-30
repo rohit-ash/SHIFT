@@ -503,3 +503,36 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--link-color); outl
     font-size: 1em;
     color: var(--text-main);
 }
+
+.citation-wrap {
+    position: relative;
+}
+.citation-wrap .citation-block {
+    padding-top: 44px;
+}
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    padding: 5px 12px;
+    font-size: 0.8em;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--btn-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.copy-btn:hover {
+    background: var(--btn-hover);
+}
+.copy-btn:focus-visible {
+    outline: 2px solid var(--motional-purple);
+    outline-offset: 2px;
+}
+.copy-btn.copied {
+    background: var(--motional-purple);
+    border-color: var(--motional-purple);
+    color: #ffffff;
+}
