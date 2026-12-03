@@ -213,9 +213,6 @@
         </div>
         <div class="figure-caption">Table 1: Model comparison on the held-out nuPlan Val14 benchmark (CLS-NR). Bold is best per row.</div>
 
-        <img src="imgs/figure3.png" alt="Scatter plots of collisions, drivable-area violations, progress and brake taps against ADE for each method" class="figure-img">
-        <div class="figure-caption">Figure 3: Key safety, progress and comfort metrics compared to ADE.</div>
-
         <div class="abstract-text">
             <p><strong>Baselines.</strong> Extra self-play gives only modest gains. BC only is comfortable but unsafe, with 14&times; more collisions, 24&times; more drivable-area violations and 17&times; more red-light violations than SHIFT. Naively combining BC+RL from scratch does worse still, which points to the role of self-play pretraining in this limited-data regime. BC-regularized self-play (TFISH and HR-PPO), the conventional IL&rarr;RL ordering, does not match SHIFT.</p>
         </div>
