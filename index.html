@@ -226,15 +226,6 @@
                 <p>Because fine-tuning is cheap, the same foundation policy can be specialized quickly. Fine-tuning on a dataset of nominal driving already improves substantially over self-play. A curated close-proximity dataset helps most in dense traffic, where the policy keeps up with expert speed and brakes less. Fine-tuning on both datasets in sequence gives the best of both: it is best on six of ten metrics overall, with collisions &minus;44% and brake taps &minus;42% relative to self-play.</p>
             </div>
         </div>
-
-        <div class="concept-block">
-            <h3 class="concept-header sans-serif">Hyperparameter sweeps</h3>
-            <img src="imgs/figure6.png" alt="Sweeps over training cycles, similarity weight and KL weight on five nuPlan metrics" class="figure-img">
-            <div class="figure-caption">Figure 6: Sweeps over training cycle (top), similarity weight (middle) and KL regularization (bottom) around the main configuration (1,500 cycles, w<sub>similarity</sub> = 10<sup>&minus;2</sup>, &beta; = 10<sup>&minus;2</sup>).</div>
-            <div class="abstract-text">
-                <p>Most of the human-likeness gain arrives in the first few hundred PPO cycles, while safety stays flat or improves across all 1,500. Raising the similarity weight from pure RL toward pure BC improves human-likeness and comfort, but safety worsens past 10<sup>&minus;2</sup>. With too little KL, fine-tuning overwrites the self-play policy and behaves like BC only; with too much, the policy stops learning.</p>
-            </div>
-        </div>
     </section>
 
     <section class="content-section" id="deployment">
