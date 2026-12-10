@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261209c">
+    <link rel="stylesheet" href="style.css?v=20261209d">
 </head>
 <body>
 
@@ -217,8 +217,40 @@
             <p><strong>Baselines.</strong> Extra self-play gives only modest gains. BC only is comfortable but unsafe, with 14&times; more collisions, 24&times; more drivable-area violations and 17&times; more red-light violations than SHIFT. Naively combining BC+RL from scratch does worse still, which points to the role of self-play pretraining in this limited-data regime. BC-regularized self-play (TFISH and HR-PPO), the conventional IL&rarr;RL ordering, does not match SHIFT.</p>
         </div>
 
-        <img src="imgs/figure4.png" alt="Example nuPlan scenario comparing self-play, SHIFT and BC only trajectories with velocity, acceleration and steering profiles" class="figure-img">
-        <div class="figure-caption">Figure 4: Example nuPlan scenario. Self-play is safe but unhuman-like; SHIFT tracks the human expert with smooth kinematics; BC only is comfortable but drives off-route.</div>
+        <div class="concept-block">
+            <h3 class="concept-header sans-serif">Closed-loop examples</h3>
+            <div class="abstract-text"><p>Four nuPlan Val14 scenarios in the CLS-NR setting, where other road users replay the log. Each clip shows self-play and SHIFT starting from the same logged state, with the logged human trajectory for reference.</p></div>
+            <div class="gallery-list">
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Sharp turn &middot; Collision</div>
+                <p class="pair-desc">Self-play has an at-fault collision with a vehicle at 6.0&nbsp;s. SHIFT has none.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_42eabc4389605381_nr.mp4" poster="videos/sim/coll_42eabc4389605381_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Right turn &middot; Stall</div>
+                <p class="pair-desc">Self-play stops after 11&nbsp;m. SHIFT drives 81&nbsp;m, close to the human driver&rsquo;s 100&nbsp;m.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_f769cbb43790525c_nr.mp4" poster="videos/sim/freeze_f769cbb43790525c_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Right turn at a green light</div>
+                <p class="pair-desc">Self-play never moves after the light turns green. SHIFT completes the turn, driving 37&nbsp;m.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/green_f1ee9c9a46045dd7_nr.mp4" poster="videos/sim/green_f1ee9c9a46045dd7_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Lane change &middot; Leaving the route</div>
+                <p class="pair-desc">Self-play swings off the route and turns around. SHIFT follows the lane like the human driver. Both have a contact that is not at fault under the nuPlan metric.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/other_f40b8ada03b151e3_nr.mp4" poster="videos/sim/other_f40b8ada03b151e3_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            </div>
+        </div>
 
         <div class="concept-block">
             <h3 class="concept-header sans-serif">Fine-tuning for specific capabilities</h3>
