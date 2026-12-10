@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261209b">
+    <link rel="stylesheet" href="style.css?v=20261209c">
 </head>
 <body>
 
@@ -29,12 +29,6 @@
 <div class="container" id="top">
 
     <header class="header">
-        <div class="logos" aria-label="Research institutions">
-            <img class="logo-motional" src="imgs/motional.png" alt="Motional" width="225">
-            <img class="logo-cmu" src="imgs/cmu.png" alt="Carnegie Mellon University">
-            <img class="logo-nyu" src="imgs/nyu.png" alt="New York University">
-        </div>
-
         <h1 class="title">Self-play is not enough: human imitation improves self-play autonomy in the wild</h1>
 
         <div class="authors">
@@ -72,6 +66,12 @@
             <span><span><sup>&Dagger;</sup>Work done while at Motional</span> <span><sup>&sect;</sup>Work done during an internship at Motional</span></span>
         </div>
 
+        <div class="logos" aria-label="Research institutions">
+            <img class="logo-motional" src="imgs/motional.png" alt="Motional" width="225">
+            <img class="logo-cmu" src="imgs/cmu.png" alt="Carnegie Mellon University">
+            <img class="logo-nyu" src="imgs/nyu.png" alt="New York University">
+        </div>
+
         <div class="publication-badge">CoRL 2026</div>
 
         <div class="nav-buttons">
@@ -84,6 +84,12 @@
         <div class="tldr">
             <p>Self-play RL makes driving policies robust but not human-like. <strong>SHIFT</strong> (Self-play with Human Imitation Fine-Tuning) pretrains with large-scale self-play, then fine-tunes on human driving logs in closed-loop log replay, using the same PPO loop with one added human-similarity reward and a KL anchor to the frozen self-play policy.</p>
         </div>
+        <figure class="teaser">
+            <div class="video-wrapper">
+                <video class="gallery-media" src="videos/sim/coll_8766f0a66c795245_nr.mp4" poster="videos/sim/coll_8766f0a66c795245_nr.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+            </div>
+            <figcaption class="teaser-caption">nuPlan Val14, slow traffic. Self-play speeds up and has an at-fault collision at 4.8&nbsp;s; SHIFT waits with the traffic, like the logged human driver.</figcaption>
+        </figure>
     </section>
 
     <section class="content-section" id="method">
