@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIFT Simulation Gallery</title>
+    <meta name="description" content="SHIFT fine-tunes a self-play driving foundation policy on human driving logs, improving human-likeness, safety and comfort on nuPlan and on public roads. CoRL 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
+    <link rel="stylesheet" href="style.css?v=20261207a">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+    <div class="topnav-inner">
+        <a href="index.html" class="topnav-brand">SHIFT</a>
+        <div class="topnav-links">
+            <a href="#collisions">Collisions</a>
+            <a href="#stalls">Stalls</a>
+            <a href="#green-light">Green light</a>
+            <a href="road-gallery.html">On-road gallery</a>
+            <a href="index.html">&larr; Main page</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container" id="top">
+    <div class="header">
+        <h1 class="title">Simulation Gallery</h1>
+        <p class="library-sub">Self-play vs. SHIFT in nuPlan Val14 closed-loop simulation.</p>
+        <div class="nav-buttons">
+            <a href="index.html" class="btn">&larr; Back to main page</a>
+            <a href="road-gallery.html" class="btn">On-road gallery</a>
+            <a href="https://openreview.net/forum?id=s8ZiyIAn3z" target="_blank" class="btn">Paper</a>
+        </div>
+    </div>
+
+    <div class="abstract-text"><p>Each clip shows self-play and SHIFT starting from the same logged state, with the logged human trajectory for reference. Use the toggle to switch between non-reactive traffic (other road users replay the log) and reactive traffic, where both are available.</p></div>
+    <p class="disclaimer sans-serif gallery-disclaimer">This is a research project in Motional and is not representative of Motional's production AV's</p>
+
+    <section class="content-section" id="collisions">
+        <h2 class="section-title sans-serif">Self-play collisions <span class="count">(13)</span></h2>
+        <div class="abstract-text"><p>nuPlan Val14 scenarios where self-play has an at-fault collision and SHIFT has none. Self-play playback stops at the collision.</p></div>
+        <div class="gallery-list">
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C1 &middot; Lane change <span class="token">bc9cc5644a0454b0</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/coll_bc9cc5644a0454b0_nr.mp4" data-poster="videos/sim/coll_bc9cc5644a0454b0_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/coll_bc9cc5644a0454b0_r.mp4" data-poster="videos/sim/coll_bc9cc5644a0454b0_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_bc9cc5644a0454b0_nr.mp4" poster="videos/sim/coll_bc9cc5644a0454b0_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C2 &middot; Left turn <span class="token">2f88c85f16a6567f</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_2f88c85f16a6567f_nr.mp4" poster="videos/sim/coll_2f88c85f16a6567f_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C3 &middot; Low-speed driving <span class="token">8766f0a66c795245</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/coll_8766f0a66c795245_nr.mp4" data-poster="videos/sim/coll_8766f0a66c795245_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/coll_8766f0a66c795245_r.mp4" data-poster="videos/sim/coll_8766f0a66c795245_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_8766f0a66c795245_nr.mp4" poster="videos/sim/coll_8766f0a66c795245_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C4 &middot; Pickup / drop-off zone <span class="token">067488f23ef3554a</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_067488f23ef3554a_nr.mp4" poster="videos/sim/coll_067488f23ef3554a_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C5 &middot; Pickup / drop-off zone <span class="token">150f990d11255003</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/coll_150f990d11255003_nr.mp4" data-poster="videos/sim/coll_150f990d11255003_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/coll_150f990d11255003_r.mp4" data-poster="videos/sim/coll_150f990d11255003_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_150f990d11255003_nr.mp4" poster="videos/sim/coll_150f990d11255003_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C6 &middot; Right turn <span class="token">2c6685877c5c5add</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_2c6685877c5c5add_nr.mp4" poster="videos/sim/coll_2c6685877c5c5add_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C7 &middot; Right turn <span class="token">6f247bc70fe3555e</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_6f247bc70fe3555e_r.mp4" poster="videos/sim/coll_6f247bc70fe3555e_r.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C8 &middot; Right turn <span class="token">b7ec3b2902655a05</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_b7ec3b2902655a05_r.mp4" poster="videos/sim/coll_b7ec3b2902655a05_r.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C9 &middot; Sharp turn <span class="token">42eabc4389605381</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_42eabc4389605381_nr.mp4" poster="videos/sim/coll_42eabc4389605381_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C10 &middot; Sharp turn <span class="token">7736cf1972215f9a</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_7736cf1972215f9a_nr.mp4" poster="videos/sim/coll_7736cf1972215f9a_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C11 &middot; Sharp turn <span class="token">8a5fc1cdb6645f19</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/coll_8a5fc1cdb6645f19_nr.mp4" data-poster="videos/sim/coll_8a5fc1cdb6645f19_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/coll_8a5fc1cdb6645f19_r.mp4" data-poster="videos/sim/coll_8a5fc1cdb6645f19_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_8a5fc1cdb6645f19_nr.mp4" poster="videos/sim/coll_8a5fc1cdb6645f19_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C12 &middot; Sharp turn <span class="token">900d088d9c815aac</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_900d088d9c815aac_nr.mp4" poster="videos/sim/coll_900d088d9c815aac_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">C13 &middot; Straight through a signalized intersection <span class="token">b6dfb45102bf5e2f</span></div>
+                    <div class="mode-toggle sans-serif"><span class="mode-only">Non-reactive traffic</span></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/coll_b6dfb45102bf5e2f_nr.mp4" poster="videos/sim/coll_b6dfb45102bf5e2f_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="stalls">
+        <h2 class="section-title sans-serif">Self-play stalls <span class="count">(14)</span></h2>
+        <div class="abstract-text"><p>Scenarios where self-play stops or crawls while SHIFT keeps driving, closer to the logged human.</p></div>
+        <div class="gallery-list">
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S1 &middot; Left turn <span class="token">71f20f6407c55709</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_71f20f6407c55709_nr.mp4" data-poster="videos/sim/freeze_71f20f6407c55709_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_71f20f6407c55709_r.mp4" data-poster="videos/sim/freeze_71f20f6407c55709_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_71f20f6407c55709_nr.mp4" poster="videos/sim/freeze_71f20f6407c55709_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S2 &middot; Left turn <span class="token">aba6e59e9c3f5e65</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_aba6e59e9c3f5e65_nr.mp4" data-poster="videos/sim/freeze_aba6e59e9c3f5e65_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_aba6e59e9c3f5e65_r.mp4" data-poster="videos/sim/freeze_aba6e59e9c3f5e65_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_aba6e59e9c3f5e65_nr.mp4" poster="videos/sim/freeze_aba6e59e9c3f5e65_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S3 &middot; Pickup / drop-off zone <span class="token">73f9617c55875d0b</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_73f9617c55875d0b_nr.mp4" data-poster="videos/sim/freeze_73f9617c55875d0b_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_73f9617c55875d0b_r.mp4" data-poster="videos/sim/freeze_73f9617c55875d0b_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_73f9617c55875d0b_nr.mp4" poster="videos/sim/freeze_73f9617c55875d0b_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S4 &middot; Pickup / drop-off zone <span class="token">8b4daccc76555c6c</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_8b4daccc76555c6c_nr.mp4" data-poster="videos/sim/freeze_8b4daccc76555c6c_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_8b4daccc76555c6c_r.mp4" data-poster="videos/sim/freeze_8b4daccc76555c6c_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_8b4daccc76555c6c_nr.mp4" poster="videos/sim/freeze_8b4daccc76555c6c_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S5 &middot; Pickup / drop-off zone <span class="token">e8f7ada1d5e35559</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_e8f7ada1d5e35559_nr.mp4" data-poster="videos/sim/freeze_e8f7ada1d5e35559_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_e8f7ada1d5e35559_r.mp4" data-poster="videos/sim/freeze_e8f7ada1d5e35559_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_e8f7ada1d5e35559_nr.mp4" poster="videos/sim/freeze_e8f7ada1d5e35559_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S6 &middot; Right turn <span class="token">33217f8386bb51fb</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_33217f8386bb51fb_nr.mp4" data-poster="videos/sim/freeze_33217f8386bb51fb_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_33217f8386bb51fb_r.mp4" data-poster="videos/sim/freeze_33217f8386bb51fb_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_33217f8386bb51fb_nr.mp4" poster="videos/sim/freeze_33217f8386bb51fb_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S7 &middot; Right turn <span class="token">ce46277ede7151f7</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_ce46277ede7151f7_nr.mp4" data-poster="videos/sim/freeze_ce46277ede7151f7_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_ce46277ede7151f7_r.mp4" data-poster="videos/sim/freeze_ce46277ede7151f7_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_ce46277ede7151f7_nr.mp4" poster="videos/sim/freeze_ce46277ede7151f7_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S8 &middot; Right turn <span class="token">f769cbb43790525c</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_f769cbb43790525c_nr.mp4" data-poster="videos/sim/freeze_f769cbb43790525c_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_f769cbb43790525c_r.mp4" data-poster="videos/sim/freeze_f769cbb43790525c_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_f769cbb43790525c_nr.mp4" poster="videos/sim/freeze_f769cbb43790525c_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S9 &middot; Sharp turn <span class="token">062a19468a765955</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_062a19468a765955_nr.mp4" data-poster="videos/sim/freeze_062a19468a765955_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_062a19468a765955_r.mp4" data-poster="videos/sim/freeze_062a19468a765955_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_062a19468a765955_nr.mp4" poster="videos/sim/freeze_062a19468a765955_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S10 &middot; Sharp turn <span class="token">5783cad294585faa</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_5783cad294585faa_nr.mp4" data-poster="videos/sim/freeze_5783cad294585faa_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_5783cad294585faa_r.mp4" data-poster="videos/sim/freeze_5783cad294585faa_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_5783cad294585faa_nr.mp4" poster="videos/sim/freeze_5783cad294585faa_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S11 &middot; Sharp turn <span class="token">8c571a72ea545228</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_8c571a72ea545228_nr.mp4" data-poster="videos/sim/freeze_8c571a72ea545228_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_8c571a72ea545228_r.mp4" data-poster="videos/sim/freeze_8c571a72ea545228_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_8c571a72ea545228_nr.mp4" poster="videos/sim/freeze_8c571a72ea545228_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S12 &middot; Sharp turn <span class="token">b9231de6bd845d76</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_b9231de6bd845d76_nr.mp4" data-poster="videos/sim/freeze_b9231de6bd845d76_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_b9231de6bd845d76_r.mp4" data-poster="videos/sim/freeze_b9231de6bd845d76_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_b9231de6bd845d76_nr.mp4" poster="videos/sim/freeze_b9231de6bd845d76_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S13 &middot; Waiting for a pedestrian to cross <span class="token">3b8ed6209db55bce</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_3b8ed6209db55bce_nr.mp4" data-poster="videos/sim/freeze_3b8ed6209db55bce_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_3b8ed6209db55bce_r.mp4" data-poster="videos/sim/freeze_3b8ed6209db55bce_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_3b8ed6209db55bce_nr.mp4" poster="videos/sim/freeze_3b8ed6209db55bce_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">S14 &middot; Waiting for a pedestrian to cross <span class="token">dc71315766a458aa</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/freeze_dc71315766a458aa_nr.mp4" data-poster="videos/sim/freeze_dc71315766a458aa_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/freeze_dc71315766a458aa_r.mp4" data-poster="videos/sim/freeze_dc71315766a458aa_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/freeze_dc71315766a458aa_nr.mp4" poster="videos/sim/freeze_dc71315766a458aa_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="green-light">
+        <h2 class="section-title sans-serif">Stuck at a green light <span class="count">(4)</span></h2>
+        <div class="abstract-text"><p>Scenarios where self-play does not proceed through a signalized intersection after the light turns green, while SHIFT does.</p></div>
+        <div class="gallery-list">
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">G1 &middot; Left turn <span class="token">6744a91db9485d20</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/green_6744a91db9485d20_nr.mp4" data-poster="videos/sim/green_6744a91db9485d20_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/green_6744a91db9485d20_r.mp4" data-poster="videos/sim/green_6744a91db9485d20_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/green_6744a91db9485d20_nr.mp4" poster="videos/sim/green_6744a91db9485d20_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">G2 &middot; Left turn <span class="token">e12e5fc62aaa53bd</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/green_e12e5fc62aaa53bd_nr.mp4" data-poster="videos/sim/green_e12e5fc62aaa53bd_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/green_e12e5fc62aaa53bd_r.mp4" data-poster="videos/sim/green_e12e5fc62aaa53bd_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/green_e12e5fc62aaa53bd_nr.mp4" poster="videos/sim/green_e12e5fc62aaa53bd_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">G3 &middot; Right turn <span class="token">f1ee9c9a46045dd7</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/green_f1ee9c9a46045dd7_nr.mp4" data-poster="videos/sim/green_f1ee9c9a46045dd7_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/green_f1ee9c9a46045dd7_r.mp4" data-poster="videos/sim/green_f1ee9c9a46045dd7_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/green_f1ee9c9a46045dd7_nr.mp4" poster="videos/sim/green_f1ee9c9a46045dd7_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-head">
+                    <div class="pair-label sans-serif">G4 &middot; Straight through a signalized intersection <span class="token">018efa6cfcf05b38</span></div>
+                    <div class="mode-toggle sans-serif" role="group" aria-label="Traffic mode"><button type="button" class="mode-btn active" data-src="videos/sim/green_018efa6cfcf05b38_nr.mp4" data-poster="videos/sim/green_018efa6cfcf05b38_nr.jpg">Non-reactive traffic</button><button type="button" class="mode-btn" data-src="videos/sim/green_018efa6cfcf05b38_r.mp4" data-poster="videos/sim/green_018efa6cfcf05b38_r.jpg">Reactive traffic</button></div>
+                </div>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/sim/green_018efa6cfcf05b38_nr.mp4" poster="videos/sim/green_018efa6cfcf05b38_nr.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <a href="index.html">&larr; Back to main page</a><br>
+        Website design adapted from <a href="https://tomov.github.io/CW-Net/" target="_blank">CW-Net</a> and <a href="https://botcs.github.io/reason-to-play/" target="_blank">Reason to Play</a> by Csaba Botos.
+    </footer>
+</div>
+
+<script>
+(function () {
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            var v = e.target;
+            if (e.isIntersecting) {
+                if (!v.getAttribute('src')) { v.src = v.dataset.src; }
+                var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
+            } else if (!v.paused) { v.pause(); }
+        });
+    }, { rootMargin: '200px 0px' });
+    document.querySelectorAll('video[data-src]').forEach(function (v) { io.observe(v); });
+    document.querySelectorAll('.mode-toggle').forEach(function (t) {
+        var v = t.closest('.gallery-item').querySelector('video');
+        t.querySelectorAll('.mode-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                if (b.classList.contains('active')) return;
+                t.querySelectorAll('.mode-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+                v.dataset.src = b.dataset.src; v.poster = b.dataset.poster; v.src = b.dataset.src;
+                var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
+            });
+        });
+    });
+})();
+</script>
+</body>
+</html>
