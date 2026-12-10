@@ -417,7 +417,8 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
     var NS = 'http://www.w3.org/2000/svg', cx = 320, cy = 305, R = 205, rMin = 0.4, rMax = 1.4, n = M.length;
     function el(t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
     function ang(i) { return i * 2 * Math.PI / n; }               // counter-clockwise from east, like the paper
-    function pt(i, v) { var r = (v - rMin) / (rMax - rMin) * R, a = ang(i); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+    function ptLabel(i) { var r = R * 1.31, a = ang(i); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
+    function pt(i, v) { var r = (Math.min(v, rMax) - rMin) / (rMax - rMin) * R, a = ang(i); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; }
     // rings + spokes
     [0.4, 0.6, 0.8, 1.0, 1.2, 1.4].forEach(function (v) {
         var r = (v - rMin) / (rMax - rMin) * R;
@@ -428,7 +429,7 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
     M.forEach(function (m, i) {
         var o = pt(i, rMax);
         svg.appendChild(el('line', {x1: cx, y1: cy, x2: o[0], y2: o[1], class: 'spoke'}));
-        var l = pt(i, Math.max(rMax, 1 + m[1] / 100) + 0.31 * (rMax - rMin)), a = ang(i), lines = m[0].split('|');
+        var l = ptLabel(i), a = ang(i), lines = m[0].split('|');
         var anchor = Math.abs(Math.cos(a)) < 0.25 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
         var t = el('text', {x: l[0], y: l[1] - (lines.length - 1) * 8 + 4, class: 'axlabel', 'text-anchor': anchor});
         lines.forEach(function (s, k) { t.appendChild(el('tspan', {x: l[0], dy: k ? 16 : 0}, s)); });
