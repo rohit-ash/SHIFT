@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261209g">
+    <link rel="stylesheet" href="style.css?v=20261209h">
 </head>
 <body>
 
@@ -276,15 +276,23 @@
     <section class="content-section" id="deployment">
         <h2 class="section-title sans-serif">Driving on public roads</h2>
         <div class="stat-row">
-            <div class="stat stat-factor">
+            <div class="stat stat-factor road-card">
                 <div class="stat-big">2.6&times;</div>
-                <div class="stat-what">fewer safety takeovers than self-play</div>
-                <div class="stat-sub">One every 1.46 mi with SHIFT vs. every 0.57 mi with self-play</div>
+                <div class="stat-what">Fewer safety takeovers than self-play</div>
+                <div class="mini-bars" aria-label="Miles per safety takeover: self-play 0.57 mi, SHIFT 1.46 mi">
+                    <div class="mini-cap">Miles per safety takeover</div>
+                    <div class="mini-row"><span class="mini-name">Self-play</span><span class="mini-track"><span class="mini-bar sp" style="--w:39.0%"></span></span><span class="mini-val">0.57 mi</span></div>
+                    <div class="mini-row"><span class="mini-name">SHIFT</span><span class="mini-track"><span class="mini-bar sh" style="--w:100.0%"></span></span><span class="mini-val ours">1.46 mi</span></div>
+                </div>
             </div>
-            <div class="stat stat-factor">
-                <div class="stat-big">0.92 &rarr; 13.1 mi</div>
-                <div class="stat-what">per discomfort event, self-play &rarr; SHIFT</div>
-                <div class="stat-sub">One every 13.1 mi with SHIFT vs. every 0.92 mi with self-play</div>
+            <div class="stat stat-factor road-card">
+                <div class="stat-big">13.1 mi</div>
+                <div class="stat-what">Between discomfort events with SHIFT</div>
+                <div class="mini-bars" aria-label="Miles per discomfort event: self-play 0.92 mi, SHIFT 13.1 mi">
+                    <div class="mini-cap">Miles per discomfort event</div>
+                    <div class="mini-row"><span class="mini-name">Self-play</span><span class="mini-track"><span class="mini-bar sp" style="--w:7.0%"></span></span><span class="mini-val">0.92 mi</span></div>
+                    <div class="mini-row"><span class="mini-name">SHIFT</span><span class="mini-track"><span class="mini-bar sh" style="--w:100.0%"></span></span><span class="mini-val ours">13.1 mi</span></div>
+                </div>
             </div>
         </div>
 
@@ -520,6 +528,18 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
         });
         once(tables, function (t) { t.classList.remove('pre'); }, 0.15);
     }
+})();
+</script>
+<script>
+(function () {
+    var cards = document.querySelectorAll('.road-card');
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        cards.forEach(function (c) { c.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
 </body>

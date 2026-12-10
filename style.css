@@ -674,3 +674,18 @@ video.gallery-media { aspect-ratio: auto; }
     font-size: 0.82em; line-height: 1.45; color: var(--text-main); box-shadow: 0 6px 20px rgba(17,24,39,.12);
 }
 .disclaimer-top { margin: 0 0 22px; }
+
+/* Public-road cards: headline + animated miles-per-event bars */
+.road-card .mini-bars { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0eef5; display: grid; gap: 8px; }
+.mini-cap { font-size: 0.78em; color: var(--text-light); margin-bottom: 2px; }
+.mini-row { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 10px; font-size: 0.86em; }
+.mini-name { color: var(--text-main); }
+.mini-track { height: 10px; background: #f3f2f8; border-radius: 999px; overflow: hidden; }
+.mini-bar { display: block; height: 100%; width: 0; border-radius: 999px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+.road-card.in .mini-bar { width: var(--w); }
+.road-card .mini-row + .mini-row .mini-bar { transition-delay: 0.15s; }
+.mini-bar.sp { background: #b9b6c6; }
+.mini-bar.sh { background: var(--motional-purple); }
+.mini-val { font-variant-numeric: tabular-nums; color: var(--text-light); min-width: 56px; text-align: right; }
+.mini-val.ours { color: var(--motional-purple); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .mini-bar { transition: none; } }
