@@ -673,3 +673,4 @@ video.gallery-media { aspect-ratio: auto; }
     background: #fff; border: 1px solid #e7e5ef; border-radius: 8px; padding: 8px 10px;
     font-size: 0.82em; line-height: 1.45; color: var(--text-main); box-shadow: 0 6px 20px rgba(17,24,39,.12);
 }
+.disclaimer-top { margin: 0 0 22px; }
