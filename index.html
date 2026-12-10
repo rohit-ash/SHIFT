@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261207a">
+    <link rel="stylesheet" href="style.css?v=20261209b">
 </head>
 <body>
 
@@ -119,27 +119,27 @@
                 </div>
             </div>
             <div class="gallery-item">
-                <div class="pair-label sans-serif">Pittsburgh &middot; Stopping on an open road</div>
-                <p class="pair-desc">Self-play comes to a stop with nothing visible in its lane, while SHIFT keeps going without braking.</p>
-                <div class="video-wrapper">
-                    <video class="gallery-media" data-src="videos/road/03_stop_on_open_road.mp4" poster="videos/road/03_stop_on_open_road.jpg" muted loop playsinline controls preload="none"></video>
-                </div>
-            </div>
-            <div class="gallery-item">
                 <div class="pair-label sans-serif">Las Vegas &middot; Lane keeping after a turn</div>
                 <p class="pair-desc">After a turn, self-play swings left into the next lane before settling, while SHIFT holds its lane.</p>
                 <div class="video-wrapper">
                     <video class="gallery-media" data-src="videos/road/13_lane_weave.mp4" poster="videos/road/13_lane_weave.jpg" muted loop playsinline controls preload="none"></video>
                 </div>
             </div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Pittsburgh &middot; Stopping on an open road</div>
+                <p class="pair-desc">Self-play comes to a stop with nothing visible in its lane, while SHIFT keeps going without braking.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/road/03_stop_on_open_road.mp4" poster="videos/road/03_stop_on_open_road.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
+            </div>
+        </div>
+        <div class="more-videos">
+            <p>For more videos, check the on-road gallery.</p>
+            <a href="road-gallery.html" class="btn">On-road gallery &rarr;</a>
         </div>
 
         <p class="disclaimer sans-serif">This is a research project in Motional and is not representative of Motional's production AV's</p>
-            <div class="nav-buttons gallery-links">
-            <a href="sim-gallery.html" class="btn">Simulation gallery &rarr;</a>
-            <a href="road-gallery.html" class="btn">On-road gallery &rarr;</a>
-        </div>
-    </section>
+        </section>
 
     <section class="content-section" id="results">
         <h2 class="section-title sans-serif">Results on nuPlan</h2>
@@ -219,6 +219,10 @@
             <div class="abstract-text">
                 <p>Because fine-tuning is cheap, the same foundation policy can be specialized quickly. Fine-tuning on a dataset of nominal driving already improves substantially over self-play. A curated close-proximity dataset helps most in dense traffic, where the policy keeps up with expert speed and brakes less. Fine-tuning on both datasets in sequence gives the best of both: it is best on six of ten metrics overall, with collisions &minus;44% and brake taps &minus;42% relative to self-play.</p>
             </div>
+        </div>
+        <div class="more-videos">
+            <p>For simulation videos, check the simulation gallery.</p>
+            <a href="sim-gallery.html" class="btn">Simulation gallery &rarr;</a>
         </div>
     </section>
 
