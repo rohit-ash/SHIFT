@@ -106,42 +106,31 @@
     <section class="content-section" id="videos">
         <h2 class="section-title sans-serif">On-road videos</h2>
         <div class="abstract-text">
-            <p>Example drives on public roads in Pittsburgh, PA, with self-play on the left and SHIFT on the right.</p>
+            <p>Example drives on public roads in Pittsburgh and Las Vegas. Each clip shows self-play (left) and SHIFT (right) on the same stretch of road.</p>
         </div>
 
 
-        <div class="video-grid-2">
-            <div class="grid-header">Self-play</div>
-            <div class="grid-header">SHIFT</div>
-            <div class="pair-label sans-serif">Scenario 1 &middot; Close proximity</div>
-            <p class="pair-desc">Self-play slows down near other vehicles before moving forward, whereas SHIFT naturally moves past them.</p>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s1-selfplay.mp4" poster="videos/s1-selfplay.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 1 &mdash; Self-play</div>
+        <div class="gallery-list">
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Pittsburgh &middot; Parked cars on both sides</div>
+                <p class="pair-desc">With a clear lane ahead, self-play brakes from 23 to 2 mph, while SHIFT holds its speed.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/road/02_parked_cars_both_sides.mp4" poster="videos/road/02_parked_cars_both_sides.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
             </div>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s1-shift.mp4" poster="videos/s1-shift.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 1 &mdash; SHIFT</div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Pittsburgh &middot; Stopping on an open road</div>
+                <p class="pair-desc">Self-play comes to a stop with nothing visible in its lane, while SHIFT keeps going without braking.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/road/03_stop_on_open_road.mp4" poster="videos/road/03_stop_on_open_road.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
             </div>
-            <div class="pair-label sans-serif">Scenario 2 &middot; Unprotected right turn</div>
-            <p class="pair-desc">Self-play is very conservative and takes the right turn at a low speed, whereas SHIFT takes the turn naturally.</p>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s2-selfplay.mp4" poster="videos/s2-selfplay.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 2 &mdash; Self-play</div>
-            </div>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s2-shift.mp4" poster="videos/s2-shift.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 2 &mdash; SHIFT</div>
-            </div>
-            <div class="pair-label sans-serif">Scenario 3 &middot; Close proximity</div>
-            <p class="pair-desc">Self-play stops abruptly when other vehicles are close by, whereas SHIFT drives through naturally.</p>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s3-selfplay.mp4" poster="videos/s3-selfplay.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 3 &mdash; Self-play</div>
-            </div>
-            <div class="video-wrapper">
-                <div class="video-container video-wide"><video src="videos/s3-shift.mp4" poster="videos/s3-shift.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
-                <div class="video-caption">Scenario 3 &mdash; SHIFT</div>
+            <div class="gallery-item">
+                <div class="pair-label sans-serif">Las Vegas &middot; Lane keeping after a turn</div>
+                <p class="pair-desc">After a turn, self-play swings left into the next lane before settling, while SHIFT holds its lane.</p>
+                <div class="video-wrapper">
+                    <video class="gallery-media" data-src="videos/road/13_lane_weave.mp4" poster="videos/road/13_lane_weave.jpg" muted loop playsinline controls preload="none"></video>
+                </div>
             </div>
         </div>
 
@@ -346,6 +335,20 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
             fallback(text);
         }
     });
+})();
+</script>
+<script>
+(function () {
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            var v = e.target;
+            if (e.isIntersecting) {
+                if (!v.getAttribute('src')) { v.src = v.dataset.src; }
+                var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
+            } else if (!v.paused) { v.pause(); }
+        });
+    }, { rootMargin: '200px 0px' });
+    document.querySelectorAll('video[data-src]').forEach(function (v) { io.observe(v); });
 })();
 </script>
 </body>
