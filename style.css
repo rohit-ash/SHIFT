@@ -675,17 +675,35 @@ video.gallery-media { aspect-ratio: auto; }
 }
 .disclaimer-top { margin: 0 0 22px; }
 
-/* Public-road cards: headline + animated miles-per-event bars */
-.road-card .mini-bars { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0eef5; display: grid; gap: 8px; }
-.mini-cap { font-size: 0.78em; color: var(--text-light); margin-bottom: 2px; }
-.mini-row { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 10px; font-size: 0.86em; }
-.mini-name { color: var(--text-main); }
-.mini-track { height: 10px; background: #f3f2f8; border-radius: 999px; overflow: hidden; }
-.mini-bar { display: block; height: 100%; width: 0; border-radius: 999px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
-.road-card.in .mini-bar { width: var(--w); }
-.road-card .mini-row + .mini-row .mini-bar { transition-delay: 0.15s; }
-.mini-bar.sp { background: #b9b6c6; }
-.mini-bar.sh { background: var(--motional-purple); }
-.mini-val { font-variant-numeric: tabular-nums; color: var(--text-light); min-width: 56px; text-align: right; }
-.mini-val.ours { color: var(--motional-purple); font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .mini-bar { transition: none; } }
+
+/* "First public-road evaluation" callout */
+.first-callout {
+    margin: 0 0 26px; padding: 18px 22px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(92,73,244,0.10), rgba(92,73,244,0.03));
+    border: 1px solid rgba(92,73,244,0.25); border-left: 4px solid var(--motional-purple);
+}
+.first-kicker { font-size: 0.72em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--motional-purple); margin-bottom: 4px; }
+.first-head { font-size: 1.25em; line-height: 1.35; color: var(--text-strong); font-weight: 600; }
+.first-sub { font-size: 0.85em; color: var(--text-light); margin-top: 6px; }
+
+/* Public-road cards: animated drives */
+.road-card .drive { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0eef5; display: grid; gap: 8px; }
+.drive-cap { display: flex; justify-content: space-between; align-items: center; font-size: 0.78em; color: var(--text-light); }
+.replay { font: inherit; font-size: 0.95em; border: 1px solid var(--border-color); background: #fff; color: var(--text-main); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.replay:hover { border-color: var(--motional-purple); color: var(--motional-purple); }
+.drive-row { display: grid; grid-template-columns: 70px 1fr 78px; align-items: center; gap: 10px; font-size: 0.86em; }
+.drive-track { width: 100%; height: 26px; overflow: visible; }
+.drive-track .road { stroke: #ecebf2; stroke-width: 6; stroke-linecap: round; }
+.drive-track .trail { stroke-width: 6; stroke-linecap: round; }
+.drive-track .trail.sp { stroke: #cfccd9; } .drive-track .trail.sh { stroke: rgba(92,73,244,0.35); }
+.drive-track .car { fill: #fff; stroke-width: 2.5; }
+.drive-track .car.sp { stroke: #8f8b9e; } .drive-track .car.sh { stroke: var(--motional-purple); }
+.drive-track .event { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); transition: opacity 0.2s ease, transform 0.35s cubic-bezier(.3,1.6,.5,1); }
+.drive-track .event.on { opacity: 1; transform: scale(1); }
+.drive-track .event.sp { fill: #d97757; } .drive-track .event.sh { fill: #d97757; }
+.drive-count { text-align: right; color: var(--text-light); font-variant-numeric: tabular-nums; }
+.drive-count b { color: var(--text-strong); font-size: 1.15em; }
+.drive-count.ours b { color: var(--motional-purple); }
+.drive-note { font-size: 0.74em; color: var(--text-light); line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .drive-track .event { transition: none; } }
+.drive-count i { font-style: normal; }

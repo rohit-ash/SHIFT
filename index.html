@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap">
-    <link rel="stylesheet" href="style.css?v=20261209h">
+    <link rel="stylesheet" href="style.css?v=20261210a">
 </head>
 <body>
 
@@ -116,6 +116,11 @@
     <section class="content-section" id="videos">
         <h2 class="section-title sans-serif">On-road videos</h2>
         <p class="disclaimer sans-serif disclaimer-top">This is a research project in Motional and is not representative of Motional's production AV's</p>
+        <div class="first-callout">
+            <div class="first-kicker sans-serif">Public roads</div>
+            <div class="first-head">The first public-road evaluation of self-play and self-play with human imitation (SHIFT).</div>
+            <div class="first-sub sans-serif">To our knowledge, these are the first on-vehicle results for a driving policy pretrained with self-play and fine-tuned with imitation learning.</div>
+        </div>
         <div class="abstract-text">
             <p>Example drives on public roads in Pittsburgh and Las Vegas. Each clip shows self-play (left) and SHIFT (right) on the same stretch of road.</p>
         </div>
@@ -276,22 +281,24 @@
     <section class="content-section" id="deployment">
         <h2 class="section-title sans-serif">Driving on public roads</h2>
         <div class="stat-row">
-            <div class="stat stat-factor road-card">
+            <div class="stat stat-factor road-card" data-dist="10" data-sp="0.568" data-sh="1.456">
                 <div class="stat-big">2.6&times;</div>
                 <div class="stat-what">Fewer safety takeovers than self-play</div>
-                <div class="mini-bars" aria-label="Miles per safety takeover: self-play 0.57 mi, SHIFT 1.46 mi">
-                    <div class="mini-cap">Miles per safety takeover</div>
-                    <div class="mini-row"><span class="mini-name">Self-play</span><span class="mini-track"><span class="mini-bar sp" style="--w:39.0%"></span></span><span class="mini-val">0.57 mi</span></div>
-                    <div class="mini-row"><span class="mini-name">SHIFT</span><span class="mini-track"><span class="mini-bar sh" style="--w:100.0%"></span></span><span class="mini-val ours">1.46 mi</span></div>
+                <div class="drive">
+                    <div class="drive-cap"><span>Safety takeovers over a 10 mi drive</span><button type="button" class="replay sans-serif" aria-label="Replay animation">&#8635; Replay</button></div>
+                    <div class="drive-row" data-who="sp"><span class="drive-name">Self-play</span><svg class="drive-track" viewBox="0 0 300 26" preserveAspectRatio="none"></svg><span class="drive-count"><b>0</b> <i>events</i></span></div>
+                    <div class="drive-row" data-who="sh"><span class="drive-name">SHIFT</span><svg class="drive-track" viewBox="0 0 300 26" preserveAspectRatio="none"></svg><span class="drive-count ours"><b>0</b> <i>events</i></span></div>
+                    <div class="drive-note">One takeover every 0.57 mi (self-play) vs. 1.46 mi (SHIFT). Events are placed at each policy&rsquo;s average rate from Table 3.</div>
                 </div>
             </div>
-            <div class="stat stat-factor road-card">
+            <div class="stat stat-factor road-card" data-dist="13.1" data-sp="0.924" data-sh="13.1">
                 <div class="stat-big">13.1 mi</div>
                 <div class="stat-what">Between discomfort events with SHIFT</div>
-                <div class="mini-bars" aria-label="Miles per discomfort event: self-play 0.92 mi, SHIFT 13.1 mi">
-                    <div class="mini-cap">Miles per discomfort event</div>
-                    <div class="mini-row"><span class="mini-name">Self-play</span><span class="mini-track"><span class="mini-bar sp" style="--w:7.0%"></span></span><span class="mini-val">0.92 mi</span></div>
-                    <div class="mini-row"><span class="mini-name">SHIFT</span><span class="mini-track"><span class="mini-bar sh" style="--w:100.0%"></span></span><span class="mini-val ours">13.1 mi</span></div>
+                <div class="drive">
+                    <div class="drive-cap"><span>Discomfort events over 13.1 mi</span><button type="button" class="replay sans-serif" aria-label="Replay animation">&#8635; Replay</button></div>
+                    <div class="drive-row" data-who="sp"><span class="drive-name">Self-play</span><svg class="drive-track" viewBox="0 0 300 26" preserveAspectRatio="none"></svg><span class="drive-count"><b>0</b> <i>events</i></span></div>
+                    <div class="drive-row" data-who="sh"><span class="drive-name">SHIFT</span><svg class="drive-track" viewBox="0 0 300 26" preserveAspectRatio="none"></svg><span class="drive-count ours"><b>0</b> <i>events</i></span></div>
+                    <div class="drive-note">One discomfort event every 0.92 mi (self-play) vs. 13.1 mi (SHIFT). Events are placed at each policy&rsquo;s average rate from Table 3.</div>
                 </div>
             </div>
         </div>
@@ -532,13 +539,52 @@ url={https://openreview.net/forum?id=s8ZiyIAn3z}
 </script>
 <script>
 (function () {
-    var cards = document.querySelectorAll('.road-card');
-    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        cards.forEach(function (c) { c.classList.add('in'); }); return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    function setup(card) {
+        var D = parseFloat(card.dataset.dist), rows = card.querySelectorAll('.drive-row'), tracks = [];
+        rows.forEach(function (row) {
+            var per = parseFloat(card.dataset[row.dataset.who === 'sp' ? 'sp' : 'sh']);
+            var svg = row.querySelector('svg'), x0 = 6, x1 = 294, y = 13;
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+            svg.appendChild(el('line', {x1: x0, x2: x1, y1: y, y2: y, class: 'road'}));
+            var trail = el('line', {x1: x0, x2: x0, y1: y, y2: y, class: 'trail ' + row.dataset.who}); svg.appendChild(trail);
+            var marks = [];
+            for (var m = per; m <= D + 1e-6; m += per) {
+                var cx = x0 + (x1 - x0) * m / D;
+                var c = el('circle', {cx: cx, cy: y, r: 5.5, class: 'event ' + row.dataset.who}); svg.appendChild(c); marks.push([m, c]);
+            }
+            var car = el('circle', {cx: x0, cy: y, r: 4, class: 'car ' + row.dataset.who}); svg.appendChild(car);
+            tracks.push({x0: x0, x1: x1, trail: trail, car: car, marks: marks, count: row.querySelector('.drive-count b'), word: row.querySelector('.drive-count i')});
+        });
+        return tracks;
     }
+    function run(card) {
+        var tracks = setup(card), D = parseFloat(card.dataset.dist), dur = 3200, start = null;
+        function frame(t) {
+            if (start === null) start = t;
+            var k = reduce ? 1 : Math.min(1, (t - start) / dur), miles = k * D;
+            tracks.forEach(function (tr) {
+                var x = tr.x0 + (tr.x1 - tr.x0) * k;
+                tr.trail.setAttribute('x2', x); tr.car.setAttribute('cx', x);
+                var n = 0;
+                tr.marks.forEach(function (mk) { if (mk[0] <= miles + 1e-6) { if (!mk[1].classList.contains('on')) mk[1].classList.add('on'); n++; } });
+                tr.count.textContent = n; tr.word.textContent = n === 1 ? 'event' : 'events';
+            });
+            if (k < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+    var cards = document.querySelectorAll('.road-card');
+    cards.forEach(function (c) {
+        setup(c);
+        c.querySelector('.replay').addEventListener('click', function () { run(c); });
+    });
+    if (!('IntersectionObserver' in window)) { cards.forEach(run); return; }
     var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.5 });
+        es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
     cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
