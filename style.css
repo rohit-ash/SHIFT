@@ -712,3 +712,4 @@ video.gallery-media { aspect-ratio: auto; }
 .btn-code { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
 .gh-icon { width: 1.05em; height: 1.05em; flex: none; }
 .code-links { justify-content: flex-start; margin-top: 4px; }
+.method-video { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b0c10; }
