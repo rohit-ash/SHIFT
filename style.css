@@ -707,3 +707,8 @@ video.gallery-media { aspect-ratio: auto; }
 .drive-note { font-size: 0.74em; color: var(--text-light); line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .drive-track .event { transition: none; } }
 .drive-count i { font-style: normal; }
+
+/* Code button */
+.btn-code { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.gh-icon { width: 1.05em; height: 1.05em; flex: none; }
+.code-links { justify-content: flex-start; margin-top: 4px; }
